@@ -1,0 +1,106 @@
+import '@mdi/font/css/materialdesignicons.css'
+import 'vuetify/styles'
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import { createVuetify } from 'vuetify'
+import {
+  VAlert,
+  VApp,
+  VAppBar,
+  VAppBarNavIcon,
+  VAvatar,
+  VBtn,
+  VCard,
+  VCardActions,
+  VCardText,
+  VCardTitle,
+  VCheckbox,
+  VChip,
+  VCol,
+  VContainer,
+  VDataTableServer,
+  VDialog,
+  VDivider,
+  VExpandTransition,
+  VFileInput,
+  VForm,
+  VIcon,
+  VList,
+  VListItem,
+  VMain,
+  VMenu,
+  VNavigationDrawer,
+  VProgressLinear,
+  VRow,
+  VSelect,
+  VSkeletonLoader,
+  VSnackbar,
+  VSpacer,
+  VTextarea,
+  VTextField,
+  VTooltip,
+} from 'vuetify/components'
+import { Ripple } from 'vuetify/directives'
+import App from './App.vue'
+import router from './router'
+import './assets/main.css'
+
+const vuetify = createVuetify({
+  components: {
+    VAlert,
+    VApp,
+    VAppBar,
+    VAppBarNavIcon,
+    VAvatar,
+    VBtn,
+    VCard,
+    VCardActions,
+    VCardText,
+    VCardTitle,
+    VCheckbox,
+    VChip,
+    VCol,
+    VContainer,
+    VDataTableServer,
+    VDialog,
+    VDivider,
+    VExpandTransition,
+    VFileInput,
+    VForm,
+    VIcon,
+    VList,
+    VListItem,
+    VMain,
+    VMenu,
+    VNavigationDrawer,
+    VProgressLinear,
+    VRow,
+    VSelect,
+    VSkeletonLoader,
+    VSnackbar,
+    VSpacer,
+    VTextarea,
+    VTextField,
+    VTooltip,
+  },
+  directives: { Ripple },
+  theme: {
+    defaultTheme: 'fleet',
+    themes: {
+      fleet: {
+        dark: false,
+        colors: {
+          background: '#F4F2EC',
+          surface: '#FFFFFF',
+          primary: '#123B55',
+          secondary: '#55737F',
+          accent: '#E29D3A',
+          success: '#2F7D62',
+          warning: '#C67A23',
+          error: '#B84A45',
+        },
+      },
+    },
+  },
+})
+createApp(App).use(createPinia()).use(router).use(vuetify).mount('#app')

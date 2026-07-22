@@ -1,0 +1,13 @@
+stages: [quality, test, build, security]
+.backend: {image: "python:3.12-slim", before_script: ["pip install -e './backend[dev]'"]}
+.frontend: {image: "node:22-alpine", before_script: ["cd frontend", "npm ci"]}
+backend:lint: {extends: .backend, stage: quality, script: ["ruff check backend", "ruff format --check backend"]}
+backend:test: {extends: .backend, stage: test, script: ["cd backend && pytest --cov=app"]}
+migrations: {extends: .backend, stage: test, script: ["cd backend && alembic check"]}
+frontend:lint: {extends: .frontend, stage: quality, script: ["npm run lint"]}
+frontend:test: {extends: .frontend, stage: test, script: ["npm run test:unit"]}
+frontend:build: {extends: .frontend, stage: build, script: ["npm run build"], artifacts: {paths: [frontend/dist]}}
+e2e: {extends: .frontend, stage: test, script: ["npx playwright install --with-deps chromium", "npm run test:e2e"]}
+docker:build: {image: docker:27, stage: build, services: [docker:27-dind], script: ["docker compose build"]}
+dependencies:audit: {extends: .frontend, stage: security, allow_failure: true, script: ["npm audit --audit-level=high"]}
+
